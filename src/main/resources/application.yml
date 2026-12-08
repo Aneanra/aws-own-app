@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/images}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+#  datasource:
+#    url: ${DB_URL:jdbc:postgresql://localhost:5432/images}
+#    username: ${DB_USERNAME:postgres}
+#    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: update   # creates/updates the table automatically
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+app:
+  s3:
+    bucket: ${S3_BUCKET:my-image-bucket}
+    region: ${AWS_REGION:us-east-1}
