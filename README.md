@@ -2,10 +2,10 @@
 
 # Image Service
 
-Spring Boot 3 / Java 17. Metadata in PostgreSQL (RDS), files in S3.
+Spring Boot 3 / Java 17. Metadata in MySQL (RDS), files in S3.
 
 ## Configure (env vars)
-`DB_URL` (e.g. `jdbc:postgresql://<rds-host>:5432/images`), `DB_USERNAME`, `DB_PASSWORD`, `S3_BUCKET`, `AWS_REGION`.
+`DB_URL` (e.g. `jdbc:mysql://<rds-host>:3306/images`), `DB_USERNAME`, `DB_PASSWORD`, `S3_BUCKET`, `AWS_REGION`.
 AWS credentials come from the default chain (IAM role, env vars, `~/.aws`). The table is auto-created.
 
 ## Run
