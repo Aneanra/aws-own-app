@@ -93,7 +93,7 @@ public class ImageController {
 	}
 	
 	private static String key(Image image) {
-		return image.getId() + "." + image.getFileExtension();
+		return image.getName() + "." + image.getFileExtension();
 	}
 	
 	private static String extension(String filename) {
