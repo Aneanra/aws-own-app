@@ -52,19 +52,23 @@ public class ImageController {
 						.filename(image.getName() + "." + image.getFileExtension()).build().toString())
 				.body(bytes);
 	}
-	
+
 	@PostMapping(value = "/v1/images", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
 	@ResponseStatus(HttpStatus.CREATED)
 	public Image upload(@RequestParam String name, @RequestParam MultipartFile image) throws IOException {
 		if (image.isEmpty()) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "image file is empty");
 		}
-		if (repo.findByName(name).isPresent()) {
-			throw new ResponseStatusException(HttpStatus.CONFLICT, "image name already exists");
+
+		// --- REPLACE THE CONFLICT CHECK WITH THIS UPSERT LOGIC ---
+		Image meta = repo.findByName(name).orElse(new Image());
+		boolean isNew = (meta.getId() == null);
+
+		if (isNew) {
+			meta.setId(UUID.randomUUID().toString());
+			meta.setName(name);
 		}
-		Image meta = new Image();
-		meta.setId(UUID.randomUUID().toString());
-		meta.setName(name);
+
 		meta.setSize(image.getSize());
 		meta.setFileExtension(extension(image.getOriginalFilename()));
 		
