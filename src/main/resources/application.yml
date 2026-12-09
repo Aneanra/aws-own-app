@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: ${DB_URL:jdbc:mysql://localhost:3306/images}
-    username: ${DB_USERNAME:root}
-    password: ${DB_PASSWORD:root}
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver   # <--- ADD THIS
 #  datasource:
 #    url: ${DB_URL:jdbc:postgresql://localhost:5432/images}
@@ -21,5 +21,5 @@ spring:
 
 app:
   s3:
-    bucket: ${S3_BUCKET:my-image-bucket}
-    region: ${AWS_REGION:us-east-1}
+    bucket: ${S3_BUCKET}
+    region: ${AWS_REGION}
