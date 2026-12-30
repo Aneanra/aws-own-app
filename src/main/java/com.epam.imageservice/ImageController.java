@@ -129,8 +129,7 @@ public class ImageController {
 	 */
 	@PostMapping("/v1/unsubscribe/{email}")
 	public ResponseEntity<String> unsubscribe(@PathVariable String email) {
-		notificationService.unsubscribeEmail(email);
-		return ResponseEntity.ok("Successfully unsubscribed " + email + " from notifications.");
+		return notificationService.unsubscribeEmail(email);
 	}
 
 	private Image findByNameOr404(String name) {
