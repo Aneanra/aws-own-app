@@ -73,7 +73,8 @@ public class NotificationService {
             return ResponseEntity.ok("Successfully unsubscribed " + email + " from notifications.");
         } catch (Exception e) {
             // Log the error internally and return a descriptive message or handle gracefully
-            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to unsubscribe email: " + e.getMessage(), e);
+            // throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to unsubscribe email: " + e.getMessage(), e);
+            return ResponseEntity.ok("Failed to unsubscribe email: " + email + ".");
         }
     }
 
