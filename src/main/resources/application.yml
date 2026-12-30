@@ -23,3 +23,7 @@ app:
   s3:
     bucket: ${S3_BUCKET}
     region: ${AWS_REGION}
+  sns:
+    topic-arn: ${SNS_TOPIC_ARN}
+  sqs:
+    queue-url: ${SQS_QUEUE_URL}
